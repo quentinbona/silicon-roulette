@@ -1,5 +1,9 @@
 # Silicon Roulette
 
+**Status: In Progress** — approved for exhibition at the UVM Computer Science Fair on December 11, 2026.
+
+![Silicon Roulette virtual CPU simulator overview](docs/screenshots/silicon-roulette-overview.png)
+
 An interactive educational virtual CPU for the UVM Computer Science Fair on December 11, 2026. Select a demonstration program and single-step a tiny processor to follow its registers, status flags, program counter, and addressable RAM.
 
 This is a deterministic, client-side teaching model, not a physical CPU. All faults and ECC behavior are simulated in software; results are not diagnoses of physical hardware.

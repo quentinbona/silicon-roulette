@@ -1,54 +1,38 @@
-@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Space+Grotesk:wght@400;500;600&display=swap");
-
 :root {
   font-family: "Space Grotesk", Arial, sans-serif;
-  color: #17233c;
-  background: #f3f0e8;
+  color: var(--qb-text);
+  background: var(--qb-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --background: #f3f0e8;
-  --surface: #faf8f2;
-  --surface-muted: #ede9df;
-  --line: #cbc5b8;
-  --line-strong: #a9a293;
-  --text: #17233c;
-  --muted: #626879;
-  --accent: #7a3045;
-  --accent-dark: #542132;
-  --accent-soft: #e7d8dc;
-  --warning: #80601f;
-  --warning-soft: #f1e8d2;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --display: "Newsreader", Georgia, serif;
-  --sans: "Space Grotesk", Arial, sans-serif;
+  --background: var(--qb-background);
+  --surface: var(--qb-surface);
+  --surface-muted: var(--qb-surface-muted);
+  --line: var(--qb-border);
+  --line-strong: var(--qb-border-strong);
+  --text: var(--qb-text);
+  --muted: var(--qb-text-muted);
+  --accent: var(--qb-accent);
+  --accent-dark: var(--qb-accent-strong);
+  --accent-soft: var(--qb-accent-soft);
+  --warning: var(--qb-status-warning);
+  --warning-soft: var(--qb-status-warning-soft);
+  --mono: var(--qb-font-mono);
+  --display: var(--qb-font-serif);
+  --sans: var(--qb-font-sans);
 }
 
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
+html { min-width: 360px; }
 
 body {
   min-width: 360px;
   min-height: 100vh;
-  margin: 0;
-  background: var(--background);
-  color: var(--text);
   font-family: var(--sans);
   font-size: 13px;
-  line-height: 1.55;
 }
 
-::selection { background: var(--accent-soft); color: var(--text); }
-
-button, input, select { font: inherit; }
-button, select { cursor: pointer; }
 a { color: inherit; text-underline-offset: 3px; }
 a:hover { color: var(--accent); }
-button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
 
 .app-shell { max-width: 1240px; margin: auto; padding: 0 52px; }
 .topbar {

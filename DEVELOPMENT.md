@@ -20,6 +20,8 @@ npm run preview    # Serve the production build locally
 
 ```text
 src/
+  vendor/
+    qb-design-system.css  Vendored shared design tokens and base styles
   simulation/
     engine.ts       Pure CPU creation, validation, and instruction execution
     faultEngine.ts  Targeted/random fault injection and propagation tracking
@@ -43,6 +45,10 @@ src/
 ```
 
 The simulation layer has no browser or React dependency. `createCpu` validates a program and returns a fresh CPU state; `stepCpu` returns a new state after one instruction; `runCpu` is a bounded helper for automated/programmatic execution. `faultEngine.ts` layers targeted and seeded random bit flips over this engine, keeps a clean reference CPU, tracks provenance, and records bounded execution/fault/diagnostic events independently of React. `secded.ts` owns the pure 13-bit codec; `memory.ts` exposes immutable 256-byte protected and unprotected RAM banks; `memoryComparison.ts` creates a seeded scenario once and applies the same scenario to both banks. The UI configures experiments and displays their state. Clickable CPU RAM bits inject real targeted faults through the fault engine; the ECC focus buttons only emphasize one of the two simultaneously simulated comparison lanes. Keep simulation rules in `src/simulation/` and test them with Vitest; keep presentation and interaction in the UI.
+
+## Design system
+
+The app vendors the MIT-licensed `qb-design-system.css` stylesheet in `src/vendor/` and imports it before `src/styles.css` in `src/main.tsx`. Its shared palette, typography, and browser foundations supply the base layer; the app's existing theme variables alias those tokens, while layout and component styling remain in `src/styles.css`. Keep the vendor file checked in so builds do not depend on a sibling repository; fonts continue to load from Google Fonts as before.
 
 ## Instruction and machine semantics
 
