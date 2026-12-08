@@ -131,15 +131,20 @@ function App() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="brand" href="#" aria-label="Silicon Roulette home">
+        <a className="brand" href="https://quentinbona.com" aria-label="Quentin Bona portfolio home">
           <span className="brand-mark" aria-hidden="true">
             <span />
             <span />
             <span />
             <span />
           </span>
-          <span className="brand-name">silicon<span>roulette</span></span>
+          <span className="brand-name">Quentin Bona</span>
         </a>
+        <nav className="project-nav" aria-label="Project navigation">
+          <a href="#cpu-workspace">CPU lab</a>
+          <a href="#memory-comparison-title">Memory reliability</a>
+          <a href="https://quentinbona.com/projects.html">Portfolio ↗</a>
+        </nav>
         <div className="topbar-meta">
           <span className={`status-dot ${cpu.halted || simulation.executionError ? "is-halted" : ""}`} />
           <span>{simulation.executionError ? "INVALID EXECUTION" : cpu.halted ? "PROCESSOR HALTED" : "VIRTUAL CPU READY"}</span>
@@ -204,7 +209,7 @@ function App() {
         </ol>
       </section>
 
-      <section className="cpu-workspace" aria-label="Virtual CPU simulator">
+      <section className="cpu-workspace" id="cpu-workspace" aria-label="Virtual CPU simulator">
         <section className="panel program-panel" aria-labelledby="program-title">
           <div className="panel-heading">
             <div>
